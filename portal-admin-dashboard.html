@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Administración - Sistema Parroquial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #5D4037;
+            --color-primary-dark: #4E342E;
+            --color-secondary: #F2EFE9;
+            --color-accent: #C49A6C;
+            --color-neutral: #455A64;
+            --color-bg: #FFFFFF;
+            --color-success: #388E3C;
+            --color-error: #D32F2F;
+            --color-warning: #F57C00;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --border-radius-btn: 4px;
+            --border-radius-card: 8px;
+            --shadow-soft: 0 4px 6px -1px rgba(93, 64, 55, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--color-secondary);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--color-primary);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .sidebar-logo {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-accent);
+        }
+        
+        .nav-item {
+            padding: 0.75rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--color-accent);
+        }
+        
+        .nav-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: var(--color-accent);
+            font-weight: 700;
+        }
+        
+        .nav-section {
+            margin-top: 2rem;
+            padding: 0 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .top-bar {
+            background: var(--color-bg);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--color-neutral);
+        }
+        
+        /* Alertas */
+        .alerts-section {
+            margin-bottom: 2rem;
+        }
+        
+        .alert {
+            background: var(--color-bg);
+            border-left: 4px solid var(--color-error);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            border-radius: var(--border-radius-btn);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .alert.warning {
+            border-left-color: var(--color-warning);
+        }
+        
+        .alert.info {
+            border-left-color: var(--color-accent);
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .alert-text {
+            font-size: 0.9rem;
+            color: var(--color-neutral);
+        }
+        
+        .alert-action {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-btn);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .alert-action:hover {
+            background: #B88A5C;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--color-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--color-neutral);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-change {
+            font-size: 0.85rem;
+        }
+        
+        .stat-change.positive {
+            color: var(--color-success);
+        }
+        
+        .stat-change.negative {
+            color: var(--color-error);
+        }
+        
+        /* Table */
+        .table-container {
+            background: var(--color-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--color-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-primary);
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-primary);
+            background: transparent;
+            color: var(--color-primary);
+            border-radius: var(--border-radius-btn);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-small:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: var(--color-secondary);
+        }
+        
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 0.9rem;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        tbody tr:hover {
+            background: var(--color-secondary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .badge-success {
+            background: var(--color-success);
+            color: white;
+        }
+        
+        .badge-error {
+            background: var(--color-error);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: var(--color-warning);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .sidebar-logo,
+            .nav-section {
+                display: none;
+            }
+            
+            .nav-item {
+                text-align: center;
+                padding: 1rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">🏫 Sistema Parroquial</div>
+        
+        <div class="nav-section">Principal</div>
+        <div class="nav-item active">📊 Dashboard</div>
+        <div class="nav-item">⚠️ Alertas</div>
+        
+        <div class="nav-section">Legajos</div>
+        <div class="nav-item">👥 Alumnos</div>
+        <div class="nav-item">👨‍👩‍👧 Familias</div>
+        <div class="nav-item">💰 Financiero</div>
+        <div class="nav-item">🏥 Salud</div>
+        
+        <div class="nav-section">Tesorería</div>
+        <div class="nav-item">💳 Caja Diaria</div>
+        <div class="nav-item">📝 Vales de Caja</div>
+        <div class="nav-item">🧾 Facturación</div>
+        <div class="nav-item">🏦 Subvenciones</div>
+        
+        <div class="nav-section">Servicios</div>
+        <div class="nav-item">🍽️ Comedor</div>
+        <div class="nav-item">🎉 Eventos</div>
+        
+        <div class="nav-section">Sistema</div>
+        <div class="nav-item">⚙️ Configuración</div>
+        <div class="nav-item">📈 Reportes</div>
+        <div class="nav-item">📋 Auditoría</div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <h1 class="page-title">Dashboard Principal</h1>
+            <div class="user-info">
+                <div>
+                    <div style="font-weight: 700; color: var(--color-primary);">María Rodríguez</div>
+                    <div class="user-role">Tesorera</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Alertas Críticas -->
+        <div class="alerts-section">
+            <div class="alert">
+                <div class="alert-content">
+                    <div class="alert-title">🔴 15 familias con cuotas vencidas (+30 días)</div>
+                    <div class="alert-text">Requiere seguimiento inmediato</div>
+                </div>
+                <button class="alert-action">Ver Detalles</button>
+            </div>
+            
+            <div class="alert warning">
+                <div class="alert-content">
+                    <div class="alert-title">⚠️ Subvención Marzo pendiente de conciliación</div>
+                    <div class="alert-text">Monto esperado: $1.200.000 | Recibido: $0</div>
+                </div>
+                <button class="alert-action">Conciliar</button>
+            </div>
+            
+            <div class="alert info">
+                <div class="alert-content">
+                    <div class="alert-title">💡 8 comprobantes pendientes de validación</div>
+                    <div class="alert-text">Familias esperando aprobación de pago</div>
+                </div>
+                <button class="alert-action">Revisar</button>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Alumnos Activos</div>
+                <div class="stat-value">900</div>
+                <div class="stat-change positive">↑ 2% vs. año anterior</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Cobros del Mes</div>
+                <div class="stat-value">$42.5M</div>
+                <div class="stat-change positive">↑ 15% vs. mes anterior</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Tasa de Cobranza</div>
+                <div class="stat-value">87%</div>
+                <div class="stat-change negative">↓ 3% vs. objetivo (90%)</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Morosidad</div>
+                <div class="stat-value">13%</div>
+                <div class="stat-change negative">↑ 2% vs. mes anterior</div>
+            </div>
+        </div>
+        
+        <!-- Tabla de Transacciones Recientes -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2 class="table-title">Transacciones Recientes</h2>
+                <div class="table-actions">
+                    <button class="btn-small">📥 Exportar</button>
+                    <button class="btn-small">🔍 Filtros</button>
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Familia</th>
+                        <th>Concepto</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                        <th>Factura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>04/02/2026</td>
+                        <td>Familia González</td>
+                        <td>Cuota Febrero</td>
+                        <td>$50.000</td>
+                        <td><span class="badge badge-success">Aprobado</span></td>
+                        <td><a href="#" style="color: var(--color-accent);">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>04/02/2026</td>
+                        <td>Familia Martínez</td>
+                        <td>Comedor + Cuota</td>
+                        <td>$80.000</td>
+                        <td><span class="badge badge-success">Aprobado</span></td>
+                        <td><a href="#" style="color: var(--color-accent);">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>03/02/2026</td>
+                        <td>Familia López</td>
+                        <td>Cuota Febrero</td>
+                        <td>$35.000</td>
+                        <td><span class="badge badge-warning">Pendiente</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>03/02/2026</td>
+                        <td>Familia Rodríguez</td>
+                        <td>Evento: Campamento</td>
+                        <td>$140.000</td>
+                        <td><span class="badge badge-success">Aprobado</span></td>
+                        <td><a href="#" style="color: var(--color-accent);">Descargar</a></td>
+                    </tr>
+                    <tr>
+                        <td>02/02/2026</td>
+                        <td>Familia Pérez</td>
+                        <td>Cuota Enero (atrasada)</td>
+                        <td>$50.000</td>
+                        <td><span class="badge badge-error">Rechazado</span></td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

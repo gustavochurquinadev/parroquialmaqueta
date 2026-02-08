@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Familia - Sistema Parroquial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #5D4037;
+            --color-primary-dark: #4E342E;
+            --color-secondary: #F2EFE9;
+            --color-accent: #C49A6C;
+            --color-neutral: #455A64;
+            --color-bg: #FFFFFF;
+            --color-success: #388E3C;
+            --color-error: #D32F2F;
+            --color-warning: #F57C00;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --border-radius-btn: 4px;
+            --border-radius-card: 8px;
+            --shadow-soft: 0 4px 6px -1px rgba(93, 64, 55, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--color-secondary);
+            color: #333;
+        }
+        
+        /* Header */
+        header {
+            background: var(--color-bg);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-name {
+            font-size: 0.9rem;
+            color: var(--color-neutral);
+        }
+        
+        .btn-logout {
+            background: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-btn);
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: all 0.2s;
+        }
+        
+        .btn-logout:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .welcome {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius-card);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .welcome h1 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome p {
+            color: var(--color-neutral);
+        }
+        
+        /* Grid de Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: var(--color-bg);
+            border-radius: var(--border-radius-card);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-primary);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        .status-ok {
+            background: var(--color-success);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--color-warning);
+            color: white;
+        }
+        
+        .status-overdue {
+            background: var(--color-error);
+            color: white;
+        }
+        
+        .saldo-info {
+            margin: 1rem 0;
+        }
+        
+        .saldo-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 0.5rem 0;
+        }
+        
+        .saldo-detail {
+            color: var(--color-neutral);
+            font-size: 0.9rem;
+        }
+        
+        /* Alumnos List */
+        .alumno-item {
+            padding: 1rem;
+            border-left: 4px solid var(--color-accent);
+            background: var(--color-secondary);
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+        }
+        
+        .alumno-nombre {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .alumno-nivel {
+            font-size: 0.9rem;
+            color: var(--color-neutral);
+        }
+        
+        /* Botones */
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius-btn);
+            font-family: var(--font-body);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(93, 64, 55, 0.2);
+        }
+        
+        .btn-accent {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius-btn);
+            font-family: var(--font-body);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-accent:hover {
+            background: #B88A5C;
+            transform: translateY(-2px);
+        }
+        
+        /* Próximos Vencimientos */
+        .vencimiento-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        .vencimiento-item:last-child {
+            border-bottom: none;
+        }
+        
+        .vencimiento-concepto {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .vencimiento-fecha {
+            color: var(--color-error);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: rgba(255,255,255, 0.8);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .welcome h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">🏫 Sistema Parroquial</div>
+        <div class="user-menu">
+            <span class="user-name">Familia González</span>
+            <button class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome">
+            <h1>¡Bienvenida, Familia González!</h1>
+            <p>Aquí podés ver el estado de cuenta de tus hijos, realizar pagos y gestionar toda la información del colegio.</p>
+        </div>
+        
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Card: Estado de Cuenta -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Estado de Cuenta</h2>
+                    <span class="status-badge status-pending">Cuotas Pendientes</span>
+                </div>
+                
+                <div class="saldo-info">
+                    <div class="saldo-detail">Saldo Total</div>
+                    <div class="saldo-amount">$150.000</div>
+                    <div class="saldo-detail">3 cuotas pendientes</div>
+                </div>
+                
+                <button class="btn-primary">💳 Pagar Ahora</button>
+            </div>
+            
+            <!-- Card: Tus Hijos -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Tus Hijos</h2>
+                    <span class="status-badge status-ok">2 Alumnos</span>
+                </div>
+                
+                <div class="alumno-item">
+                    <div class="alumno-nombre">Martín González</div>
+                    <div class="alumno-nivel">5to Grado - División A</div>
+                </div>
+                
+                <div class="alumno-item">
+                    <div class="alumno-nombre">Sofía González</div>
+                    <div class="alumno-nivel">2do Año - División B</div>
+                </div>
+                
+                <button class="btn-accent">👤 Ver Legajos</button>
+            </div>
+            
+            <!-- Card: Próximos Vencimientos -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Próximos Vencimientos</h2>
+                </div>
+                
+                <div class="vencimiento-item">
+                    <div>
+                        <div class="vencimiento-concepto">Cuota Marzo</div>
+                        <div style="font-size: 0.9rem; color: #666;">$50.000</div>
+                    </div>
+                    <div class="vencimiento-fecha">Vence: 10/03</div>
+                </div>
+                
+                <div class="vencimiento-item">
+                    <div>
+                        <div class="vencimiento-concepto">Comedor - Marzo</div>
+                        <div style="font-size: 0.9rem; color: #666;">$30.000</div>
+                    </div>
+                    <div class="vencimiento-fecha">Vence: 10/03</div>
+                </div>
+                
+                <div class="vencimiento-item">
+                    <div>
+                        <div class="vencimiento-concepto">Evento: Campamento</div>
+                        <div style="font-size: 0.9rem; color: #666;">$70.000</div>
+                    </div>
+                    <div class="vencimiento-fecha">Vence: 15/03</div>
+                </div>
+                
+                <button class="btn-primary">📅 Ver Calendario</button>
+            </div>
+        </div>
+        
+        <!-- Acciones Rápidas -->
+        <div class="card">
+            <h2 class="card-title" style="margin-bottom: 1.5rem;">Acciones Rápidas</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <button class="btn-accent" style="margin: 0;">📄 Descargar Facturas</button>
+                <button class="btn-accent" style="margin: 0;">📷 Subir Comprobante</button>
+                <button class="btn-accent" style="margin: 0;">💬 Contactar WhatsApp</button>
+                <button class="btn-accent" style="margin: 0;">📊 Historial de Pagos</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Colegio Parroquial Nuestra Señora del Carmen</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            ¿Necesitás ayuda? <a href="#">Contactanos</a> | <a href="#">Términos y Condiciones</a>
+        </p>
+    </footer>
+</body>
+</html>
